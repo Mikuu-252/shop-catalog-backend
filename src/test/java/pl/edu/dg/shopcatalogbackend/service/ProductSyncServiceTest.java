@@ -9,7 +9,6 @@ import pl.edu.dg.shopcatalogbackend.dto.ProductHashDto;
 import pl.edu.dg.shopcatalogbackend.mapper.ProductMapper;
 import pl.edu.dg.shopcatalogbackend.model.ProductDocument;
 import pl.edu.dg.shopcatalogbackend.repository.ProductRepository;
-import service.ProductSyncService;
 
 import java.util.List;
 
