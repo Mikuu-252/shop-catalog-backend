@@ -6,7 +6,7 @@ import lombok.Data;
 import java.util.List;
 
 @Data
-public class ProductDto {
+public class ProductSyncDto {
 
     @JsonProperty("id")
     private int subiektId;

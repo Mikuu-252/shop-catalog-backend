@@ -2,7 +2,7 @@ package pl.edu.dg.shopcatalogbackend.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import pl.edu.dg.shopcatalogbackend.dto.ProductDto;
+import pl.edu.dg.shopcatalogbackend.dto.ProductSyncDto;
 import pl.edu.dg.shopcatalogbackend.dto.ProductHashDto;
 import pl.edu.dg.shopcatalogbackend.model.ProductDocument;
 import pl.edu.dg.shopcatalogbackend.repository.ProductRepository;
@@ -43,15 +43,15 @@ public class ProductSyncService {
         return outdatedProducts;
     }
 
-    public void saveSyncProducts(List<ProductDto> productDtos) {
-        if (productDtos == null || productDtos.isEmpty()) {
+    public void saveSyncProducts(List<ProductSyncDto> productSyncDtos) {
+        if (productSyncDtos == null || productSyncDtos.isEmpty()) {
             return;
         }
 
         List<ProductDocument> productsToSave = new ArrayList<>();
 
-        for (ProductDto productDto : productDtos) {
-            ProductDocument productDocument = productMapper.toDocument(productDto);
+        for (ProductSyncDto productSyncDto : productSyncDtos) {
+            ProductDocument productDocument = productMapper.toDocument(productSyncDto);
 
             productRepository.findBySubiektId(productDocument.getSubiektId())
                     .ifPresent(existingProduct -> productDocument.setId(existingProduct.getId()));

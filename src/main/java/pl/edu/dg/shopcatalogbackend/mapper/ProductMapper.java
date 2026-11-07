@@ -1,13 +1,13 @@
 package pl.edu.dg.shopcatalogbackend.mapper;
 
 import org.springframework.stereotype.Component;
-import pl.edu.dg.shopcatalogbackend.dto.ProductDto;
+import pl.edu.dg.shopcatalogbackend.dto.ProductSyncDto;
 import pl.edu.dg.shopcatalogbackend.model.ProductDocument;
 
 @Component
 public class ProductMapper {
 
-    public ProductDocument toDocument(ProductDto dto) {
+    public ProductDocument toDocument(ProductSyncDto dto) {
         if (dto == null) {
             return null;
         }

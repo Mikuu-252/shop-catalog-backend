@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
 import pl.edu.dg.shopcatalogbackend.dto.DeltaCheckRequestDto;
 import pl.edu.dg.shopcatalogbackend.dto.DeltaCheckResponseDto;
-import pl.edu.dg.shopcatalogbackend.dto.ProductDto;
+import pl.edu.dg.shopcatalogbackend.dto.ProductSyncDto;
 import pl.edu.dg.shopcatalogbackend.service.ProductSyncService;
 
 import java.util.List;
@@ -36,9 +36,9 @@ public class ProductSyncController {
 
     @PostMapping("/sync-batch")
     @Operation(summary = "Synchronize products", description = "Synchronizes the provided list of products with the database.")
-    public ResponseEntity<Void> syncProducts(@RequestBody List<ProductDto> productDtos) {
-        System.out.println(productDtos);
-        productSyncService.saveSyncProducts(productDtos);
+    public ResponseEntity<Void> syncProducts(@RequestBody List<ProductSyncDto> productSyncDtos) {
+        System.out.println(productSyncDtos);
+        productSyncService.saveSyncProducts(productSyncDtos);
         return ResponseEntity.ok().build();
     }
 

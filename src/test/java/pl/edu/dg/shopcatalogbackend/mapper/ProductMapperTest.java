@@ -1,7 +1,7 @@
 package pl.edu.dg.shopcatalogbackend.mapper;
 
 import org.junit.jupiter.api.Test;
-import pl.edu.dg.shopcatalogbackend.dto.ProductDto;
+import pl.edu.dg.shopcatalogbackend.dto.ProductSyncDto;
 import pl.edu.dg.shopcatalogbackend.model.ProductDocument;
 
 import java.util.List;
@@ -15,7 +15,7 @@ class ProductMapperTest {
     @Test
     void shouldMapProductDtoToProductDocumentCorrectly() {
         // Given
-        ProductDto dto = new ProductDto();
+        ProductSyncDto dto = new ProductSyncDto();
         dto.setSubiektId(1);
         dto.setCode("GAZ_ZIEMNY");
         dto.setName("Gaz ziemny");
