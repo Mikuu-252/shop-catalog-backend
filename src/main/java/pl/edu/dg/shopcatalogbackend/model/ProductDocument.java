@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Data
@@ -26,8 +27,8 @@ public class ProductDocument {
 
     private String image;
 
-    private double priceNet;
-    private double priceGross;
+    private BigDecimal priceNet;
+    private BigDecimal priceGross;
     private double vatRate;
     private String currency;
 

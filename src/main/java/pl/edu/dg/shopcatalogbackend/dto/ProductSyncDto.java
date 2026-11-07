@@ -3,6 +3,7 @@ package pl.edu.dg.shopcatalogbackend.dto;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Data
@@ -28,9 +29,9 @@ public class ProductSyncDto {
     private String image;
 
     @JsonProperty("cenaNetto")
-    private double priceNet;
+    private BigDecimal priceNet;
     @JsonProperty("cenaBrutto")
-    private double priceGross;
+    private BigDecimal priceGross;
     @JsonProperty("stawkaVat")
     private double vatRate;
     @JsonProperty("waluta")

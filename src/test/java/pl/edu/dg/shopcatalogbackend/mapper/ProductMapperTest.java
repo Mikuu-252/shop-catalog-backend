@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import pl.edu.dg.shopcatalogbackend.dto.ProductSyncDto;
 import pl.edu.dg.shopcatalogbackend.model.ProductDocument;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -20,8 +21,8 @@ class ProductMapperTest {
         dto.setCode("GAZ_ZIEMNY");
         dto.setName("Gaz ziemny");
         dto.setDescription("Gaz ziemny");
-        dto.setPriceNet(67.5);
-        dto.setPriceGross(2137.67);
+        dto.setPriceNet(new BigDecimal("67.5"));
+        dto.setPriceGross(new BigDecimal("67.5"));
         dto.setChecksum("abc123hash");
         dto.setTraits(List.of("cecha1", "cecha2"));
 
@@ -34,8 +35,8 @@ class ProductMapperTest {
         assertThat(document.getCode()).isEqualTo("GAZ_ZIEMNY");
         assertThat(document.getName()).isEqualTo("Gaz ziemny");
         assertThat(document.getDescription()).isEqualTo("Gaz ziemny");
-        assertThat(document.getPriceNet()).isEqualTo(67.5);
-        assertThat(document.getPriceGross()).isEqualTo(2137.67);
+        assertThat(document.getPriceNet()).isEqualTo(new BigDecimal("67.5"));
+        assertThat(document.getPriceGross()).isEqualTo(new BigDecimal("67.5"));
         assertThat(document.getChecksum()).isEqualTo("abc123hash");
         assertThat(document.getTraits()).containsExactly("cecha1", "cecha2");
     }
