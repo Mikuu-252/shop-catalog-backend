@@ -1,5 +1,6 @@
 package pl.edu.dg.shopcatalogbackend.repository;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.mongodb.test.autoconfigure.DataMongoTest;
@@ -14,6 +15,15 @@ public class ProductRepositoryTest {
     @Autowired
     private ProductRepository productRepository;
 
+    private ProductDocument savedProduct;
+
+    @AfterEach
+    void tearDown() {
+        if (savedProduct != null && savedProduct.getId() != null) {
+            productRepository.delete(savedProduct);
+        }
+    }
+
     @Test
     void shouldSaveAndFindProductInDatabase() {
         // Given
@@ -24,7 +34,7 @@ public class ProductRepositoryTest {
         product.setChecksum("dummy_hash_12345");
 
         // When
-        productRepository.save(product);
+        savedProduct = productRepository.save(product);
 
         // Then
         List<ProductDocument> products = productRepository.findAll();
