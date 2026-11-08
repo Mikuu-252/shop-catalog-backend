@@ -15,6 +15,8 @@ import pl.edu.dg.shopcatalogbackend.dto.ProductDto;
 import pl.edu.dg.shopcatalogbackend.dto.ProductSimpleDto;
 import pl.edu.dg.shopcatalogbackend.service.ProductService;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/products")
 @RequiredArgsConstructor
@@ -42,4 +44,17 @@ public class ProductController {
         return ResponseEntity.ok(details);
     }
 
+    @GetMapping("/groups")
+    @Operation(summary = "Get all product groups", description = "Get a list of all unique product groups.")
+    public ResponseEntity<List<String>> getAllGroups() {
+        List<String> groups = productService.getAllGroups();
+        return ResponseEntity.ok(groups);
+    }
+
+    @GetMapping("/traits")
+    @Operation(summary = "Get available traits", description = "Get a list of all unique product traits. If a group is specified, only traits for that group will be returned.")
+    public ResponseEntity<List<String>> getTraitsByGroup(@RequestParam(required = false) String group) {
+        List<String> traits = productService.getTraitsByGroup(group);
+        return ResponseEntity.ok(traits);
+    }
 }

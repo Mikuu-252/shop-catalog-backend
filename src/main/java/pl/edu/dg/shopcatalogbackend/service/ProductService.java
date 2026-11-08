@@ -67,4 +67,26 @@ public class ProductService {
                 .orElseThrow(() -> new RuntimeException("Product not found with id: " + id));
         return productMapper.toProductDto(productDocument);
     }
+
+    public List<String> getAllGroups() {
+        return mongoTemplate.query(ProductDocument.class)
+                .distinct("group")
+                .as(String.class)
+                .all();
+    }
+
+    public List<String> getTraitsByGroup(String group) {
+        Query query = new Query();
+
+        if(group != null && !group.isEmpty()) {
+            query.addCriteria(Criteria.where("group").is(group));
+        }
+
+        List<ProductDocument> products = mongoTemplate.find(query, ProductDocument.class);
+
+        return products.stream()
+                .flatMap(product -> product.getTraits().stream())
+                .distinct()
+                .collect(Collectors.toList());
+    }
 }
