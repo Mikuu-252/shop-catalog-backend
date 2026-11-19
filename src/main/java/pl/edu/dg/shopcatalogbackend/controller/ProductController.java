@@ -7,10 +7,7 @@ import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import pl.edu.dg.shopcatalogbackend.dto.ProductDto;
 import pl.edu.dg.shopcatalogbackend.dto.ProductSimpleDto;
 import pl.edu.dg.shopcatalogbackend.service.ProductService;
@@ -39,7 +36,7 @@ public class ProductController {
 
     @GetMapping("/{id}")
     @Operation(summary = "Get product by ID", description = "Get product details by ID.")
-    public ResponseEntity<ProductDto> getProductById(@RequestParam String id) {
+    public ResponseEntity<ProductDto> getProductById(@PathVariable String id) {
         ProductDto details = productService.getProductDetail(id);
         return ResponseEntity.ok(details);
     }
