@@ -10,7 +10,7 @@
     </parent>
     <groupId>pl.edu.dg</groupId>
     <artifactId>shop-catalog-backend</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
+    <version>1.0.0-SNAPSHOT</version>
     <name>shop-catalog-backend</name>
     <description>shop-catalog-backend</description>
     <url/>
